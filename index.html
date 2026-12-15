@@ -967,7 +967,7 @@ html,body{overflow-x:clip}
   </div>
  </div>
  <div class="hstage" id="hstage" data-cursor="drag" aria-label="Interactive 3D model of the Formula concept car. Drag to rotate."><img class="hposter" src="media/F1_Balanced_fluidx3d_orbit.jpg" alt=""><canvas id="hcar"></canvas></div>
- <div class="hcap glass"><span class="mono">FIG. 001 — FORMULA CONCEPT, FLOOR PACKAGE</span><span class="mono dim">Own CAD · CFD geometry · drag to rotate</span></div>
+ <div class="hcap glass"><span class="mono">FIG. 001 — FORMULA CONCEPT, REAR WING PACKAGE</span><span class="mono dim">Own CAD · CFD geometry · drag to rotate</span></div>
  <div class="scrollind" aria-hidden="true"><span>Scroll</span><i></i></div>
 </header>
 
@@ -1303,7 +1303,7 @@ html,body{overflow-x:clip}
 <div class="glass cmp rv" id="ocmp" data-cursor="drag"><img id="ocb" alt=""><div class="cmpt" id="oct"><img id="oca" alt=""></div><div class="cmph" id="och"><i></i></div><span class="glass chip l" id="ocl">Bodywork package</span><span class="glass chip r" id="ocrr">Rear wing package</span><input type="range" id="ocr" min="0" max="100" value="50" aria-label="Wipe between the two runs"></div>
 <p class="note rv" id="ocap"></p></section>
 
-<section data-s="Next"><div class="sh rv"><span class="eyebrow">Measured scorecard · proposed changes, not built yet</span><h2>Next: <em>win back the floor.</em></h2><p class="lede">The rear wing is fixed; the floor is now the weak point, 14 % below the Keel package. The list below comes from the Rear wing package results, in order of priority, with two or three changes per stage so each one can be judged. The sketches are drawn on the real CAD geometry: black lines are cuts through the model, blue dashed is the proposal. Click a drawing to enlarge it.</p></div> <div class="v2g" id="omods"></div> <div class="glass panel rv"><ol class="v2n"> <li>Diffuser exit: the underside still kicks up 70 mm in the last 50 mm. Spread the rise over the last 350 mm and add a 12 mm Gurney flap.</li> <li>Front wishbones at half the angle, 7° upper and 3° lower instead of 14° and 6°, to win back floor downforce.</li> <li>Keep the new rear wing, the cascade, the waterslides and the angled rear wishbones.</li> <li>Later: a headrest fairing, the cascade angles and the wheel-arch shape.</li> </ol></div></section>
+<section data-s="Next"><div class="sh rv"><span class="eyebrow">Measured scorecard · proposed changes, not built yet</span><h2>Next: <em>win back the floor.</em></h2><p class="lede">The rear wing is fixed; the floor is now the weak point, 14 % below the Keel package. The list below comes from the Rear wing package results, in order of priority, with two or three changes per stage so each one can be judged. The sketches are drawn on the real CAD geometry: black lines are cuts through the model, blue dashed is the proposal. Click a drawing to enlarge it.</p></div> <div class="v2g" id="omods"></div> <div class="glass panel rv"><ol class="v2n"> <li>Diffuser exit: the underside still kicks up 70 mm in the last 50 mm. Spread the rise over the last 350 mm and add a 12 mm Gurney flap.</li> <li>Front wishbones at half the angle, 7° upper and 3° lower instead of 14° and 6°, to win back floor downforce.</li> <li>Keep the new rear wing, the cascade, the waterslides and the angled rear wishbones.</li> <li>Later: the cascade angles and the wheel-arch shape. The keel shape is fixed by the regulations, and there is no room behind the driver's head for a headrest fairing.</li> </ol></div></section>
 
 <section data-s="Method"><div class="sh rv"><h2>Same setup, every stage.</h2><p class="lede">Only the geometry changes between runs, so the differences come from the car.</p></div>
 <div class="meth">
@@ -1464,7 +1464,7 @@ const href=id=>P[id]&&P[id].slug?'#/projects/'+P[id].slug:'#/'+id;
 $('nav').innerHTML=[['projects','Work'],['lab','Lab'],['about','About'],['resume','Résumé']].map(([r,t])=>`<a href="#/${r}" data-r="${r}">${t}</a>`).join('');
 
 /* ---- research grid (home) ---- */
-const M3={airfoil:['wing','Fig. — NACA 4412 + 2410 wing · own CFD geometry'],turbofan:['engine','Fig. — Two-spool turbofan · parametric concept'],winglet:['winglet','Fig. — Blended winglet · concept model'],racecar:['gt','Fig. — McLaren 750S, GT category · CFD geometry'],aeroopt:['car3','Fig. — Formula concept, floor package · own CAD']};
+const M3={airfoil:['wing','Fig. — NACA 4412 + 2410 wing · own CFD geometry'],turbofan:['engine','Fig. — Two-spool turbofan · parametric concept'],winglet:['winglet','Fig. — Blended winglet · concept model'],racecar:['gt','Fig. — McLaren 750S, GT category · CFD geometry'],aeroopt:['car3','Fig. — Formula concept, rear wing package · own CAD']};
 $('bento').innerHTML=ORDER.map((id,i)=>{const p=P[id],[sc,sl]=stat(p),m=M3[id]||['',''];
  const art=p.art=='video'||M3[id]?'':(ART[p.art]||'');
  return `<a class="pc rp rv" href="${href(id)}" data-cursor="view"><div class="art"${m[0]?` data-m3="${m[0]}"`:''}>${art}<span class="m3c">${m[1]}</span></div><div class="rmeta"><span class="mono">${p.no}</span><span class="mono dim">${p.cat}</span><span class="st ${sc}">${sl}</span></div><h3>${p.t}<span class="ar" aria-hidden="true">↗</span></h3><p class="small dim">${p.short}</p></a>`}).join('');
@@ -2027,7 +2027,7 @@ function cards3(){const T=window.THREE;
  const B={
   car(root){return loadCar(T,'f1h',{body:new T.MeshPhysicalMaterial({color:0xc9d0d5,metalness:.95,roughness:.24,clearcoat:.5,clearcoatRoughness:.12,side:T.DoubleSide}),tyre:mt(0x1a1d1f,{metalness:0,roughness:.75})}).then(g=>{g.group.position.y=-g.size.y*.5;root.add(g.group);return Math.max(g.size.x,g.size.z)*1.75})},
   gt(root){return loadCar(T,'750s',{body:new T.MeshPhysicalMaterial({color:0xc9d0d5,metalness:.95,roughness:.24,clearcoat:.5,clearcoatRoughness:.12,side:T.DoubleSide}),tyre:mt(0x1a1d1f,{metalness:0,roughness:.75})}).then(g=>{g.group.position.y=-g.size.y*.5;root.add(g.group);return Math.max(g.size.x,g.size.z)*1.75})},
-    car3(root){return loadCar(T,'f1v3',{body:new T.MeshPhysicalMaterial({color:0xc9d0d5,metalness:.95,roughness:.24,clearcoat:.5,clearcoatRoughness:.12,side:T.DoubleSide}),tyre:mt(0x1a1d1f,{metalness:0,roughness:.75})}).then(g=>{g.group.position.y=-g.size.y*.5;root.add(g.group);return Math.max(g.size.x,g.size.z)*1.75})},
+    car3(root){return loadCar(T,'f1v7',{body:new T.MeshPhysicalMaterial({color:0xc9d0d5,metalness:.95,roughness:.24,clearcoat:.5,clearcoatRoughness:.12,side:T.DoubleSide}),tyre:mt(0x1a1d1f,{metalness:0,roughness:.75})}).then(g=>{g.group.position.y=-g.size.y*.5;root.add(g.group);return Math.max(g.size.x,g.size.z)*1.75})},
   engine(root){const ti=mt(0xc4c7ca),st=mt(0x8d9295,{roughness:.33}),hot=mt(0xb9876b),nac=mt(0xe9e7e2,{metalness:.25,roughness:.38});
    const g=new T.Group(),fan=new T.Group();fan.add(blades(0,.3,.97,22,.5,mt(0x2c2e30,{metalness:.35,roughness:.42}),.95,1.15));fan.add(lathe([[-.42,0],[-.36,.11],[-.24,.21],[-.1,.29],[0,.31],[.2,.31]],ti));g.add(fan);
    const rot=new T.Group();for(let i=0;i<10;i++){const r=.47-.026*i;rot.add(blades(.45+i*.07,r*.62,r,36,.045,i<3?st:ti,.7,.45))}
@@ -2205,7 +2205,7 @@ function heroCar(){const T=window.THREE,cv=$('hcar'),st=$('hstage');
  const shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.002;root.add(shadow);
  const mats={body:new T.MeshPhysicalMaterial({color:0xc9d0d5,metalness:.95,roughness:.24,clearcoat:.5,clearcoatRoughness:.12,side:T.DoubleSide}),tyre:new T.MeshStandardMaterial({color:0x0e1012,metalness:0,roughness:.8,envMapIntensity:.15,side:T.DoubleSide})};
  let yaw=-2.35,pitch=.2,uy=yaw,up=pitch,sy=0,sp=0,drag=null,vis=true,ok=false,dist=7,hgt=.5,last=performance.now(),t0=0;
- loadCar(T,'f1v3',mats).then(g=>{root.add(g.group);shadow.scale.set(g.size.x*1.6,g.size.z*2.6,1);dist=Math.max(g.size.x,g.size.z)*1.9;hgt=g.size.y*.35;ok=true;t0=performance.now();st.classList.add('live')}).catch(()=>{});
+ loadCar(T,'f1v7',mats).then(g=>{root.add(g.group);shadow.scale.set(g.size.x*1.6,g.size.z*2.6,1);dist=Math.max(g.size.x,g.size.z)*1.9;hgt=g.size.y*.35;ok=true;t0=performance.now();st.classList.add('live')}).catch(()=>{});
  const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(st);size();
  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(st);
  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:uy,b:up};cv.setPointerCapture(e.pointerId)});
@@ -2404,7 +2404,7 @@ $('ofp').insertAdjacentHTML('beforeend',OFP.map((p,i)=>`<button data-i="${i}" ar
 $('ofp').onclick=e=>{const b=e.target.closest('button');if(!b)return;ofp=+b.dataset.i;for(const x of $('ofp').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);segThumb('ofp','ofpthumb');oFlow(ocf)};
 $('ocr').oninput=()=>$('ocmp').style.setProperty('--x',$('ocr').value+'%');
 oFlow(0);
-const OM=[['f1v7m_9_next','Next changes on the CAD: diffuser exit and front wishbones'],['f1v7m_8_changes','What each Rear wing package change did'],['f1v7m_5_floor_map','Floor pressure from below: Bodywork against Rear wing package'],['f1v6m_0_scorecard','Bodywork package scorecard, zone by zone'],['f1v6m_s3_head_fairing','Headrest fairing, still to do']];
+const OM=[['f1v7m_9_next','Next changes on the CAD: diffuser exit and front wishbones'],['f1v7m_8_changes','What each Rear wing package change did'],['f1v7m_5_floor_map','Floor pressure from below: Bodywork against Rear wing package'],['f1v6m_0_scorecard','Bodywork package scorecard, zone by zone']];
 $('omods').innerHTML=OM.map(m=>`<figure class="glass v2f rv" tabindex="0"><img src="media/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('');
 for(const f of $('omods').children){f.onclick=()=>openV2(f);f.onkeydown=e=>{if(e.key=='Enter')openV2(f)}}
 /* 3D stage viewer */
