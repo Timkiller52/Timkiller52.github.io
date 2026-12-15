@@ -1281,7 +1281,7 @@ html,body{overflow-x:clip}
 
 <!-- ================= AERO OPTIMISATION ================= -->
 <div class="view" data-view="aeroopt"><div class="wrap"><div data-head="aeroopt"></div>
-<section data-s="Stages" id="stages"><div class="sh rv"><span class="eyebrow">Baseline → Low-drag body → Floor package</span><h2>One car, <em>three stages.</em></h2><p class="lede">Each stage keeps the same CFD setup: OpenFOAM, k-ω SST, moving road and rotating wheels, 250 km/h, about 5.1–5.5M cells. Compared in drag and downforce area, because the frontal area changed between stages.</p></div>
+<section data-s="Stages" id="stages"><div class="sh rv"><span class="eyebrow">Baseline → Low-drag body → Floor package → Pull-rod package</span><h2>One car, <em>four stages.</em></h2><p class="lede">Each stage keeps the same CFD setup: OpenFOAM, k-ω SST, moving road and rotating wheels, 250 km/h, about 5.1–5.5M cells. Compared in drag and downforce area, because the frontal area changed between stages.</p></div>
 <div class="glass seg rv" id="oseg" role="group" aria-label="Choose a stage"><span class="thumb" id="othumb"></span></div>
 <div class="ox rv">
 <div class="glass ostage" id="ostage"><canvas id="ocar" aria-label="3D model of the selected stage from its CFD geometry"></canvas><div class="glass chip" id="ochip"></div><div class="hint" id="ohint">Loading 3D model…</div></div>
@@ -1291,34 +1291,26 @@ html,body{overflow-x:clip}
 <svg class="viz" id="obal" height="170" role="img" aria-label="Front and rear axle downforce for the selected stage"></svg>
 </div></div></section>
 
-<section data-s="Progress"><div class="sh rv"><h2>What each step bought.</h2><p class="lede">Drag down 11 %, downforce up 8 %, L/D up 21 %, and the balance moved from a lifting front axle to 15 % front. Still short of the 30–45 % a race car wants.</p></div>
+<section data-s="Progress"><div class="sh rv"><h2>What each step bought.</h2><p class="lede">Up to the Floor package: drag down 11 %, downforce up 8 %, L/D up 21 %. The Pull-rod package then gave some of that back (3.5 % more drag, 2.7 % less downforce) but moved the balance from a lifting front axle to 19 % front, the best so far. Still short of the 30–45 % a race car wants.</p></div>
 <div class="oprog num" id="oprog"></div></section>
 
 <section data-s="Parts"><div class="sh rv"><h2>Where the change came from.</h2><p class="lede">Drag area and lift area of each part, full car, at every stage. Hover a bar for its value.</p></div>
 <div class="glass panel rv"><div class="olg" id="olg"></div><div class="oparts num" id="oparts"></div>
-<p class="note">The floor package added 18 % floor downforce and halved front-wheel drag, but chassis lift kept rising. Part regions are geometric boxes, so the boundaries between front wing, chassis and floor are approximate. Low-drag body and Floor package values are from the iteration-2000 snapshot.</p></div></section>
+<p class="note">The floor package added 18 % floor downforce and halved front-wheel drag, but chassis lift kept rising. On the Pull-rod package the wheel rows grow, mostly the new suspension: the parts of the pull rods inside the rims are counted with the wheels. Part regions are geometric boxes, so the boundaries between front wing, chassis and floor are approximate. Low-drag body, Floor package and Pull-rod package values are from the iteration-2000 snapshot.</p></div></section>
 
-<section data-s="Flow" id="oflow"><div class="sh rv"><h2>Low-drag body against floor package.</h2><p class="lede">The same view from both runs. Drag the handle to wipe between them.</p></div>
-<div class="glass seg rv" id="ofv" role="group" aria-label="Choose a view"><span class="thumb" id="ofthumb"></span></div>
-<div class="glass cmp rv" id="ocmp" data-cursor="drag"><img id="ocb" alt=""><div class="cmpt" id="oct"><img id="oca" alt=""></div><div class="cmph" id="och"><i></i></div><span class="glass chip l">Low-drag body · v2</span><span class="glass chip r">Floor package · v3</span><input type="range" id="ocr" min="0" max="100" value="50" aria-label="Wipe between the two runs"></div>
+<section data-s="Flow" id="oflow"><div class="sh rv"><h2>Stage against stage.</h2><p class="lede">The same view from two consecutive runs. Pick the pair, then drag the handle to wipe between them.</p></div>
+<div class="glass seg rv" id="ofp" role="group" aria-label="Choose which two stages to compare" style="margin-bottom:12px"><span class="thumb" id="ofpthumb"></span></div><div class="glass seg rv" id="ofv" role="group" aria-label="Choose a view"><span class="thumb" id="ofthumb"></span></div>
+<div class="glass cmp rv" id="ocmp" data-cursor="drag"><img id="ocb" alt=""><div class="cmpt" id="oct"><img id="oca" alt=""></div><div class="cmph" id="och"><i></i></div><span class="glass chip l" id="ocl">Floor package</span><span class="glass chip r" id="ocrr">Pull-rod package</span><input type="range" id="ocr" min="0" max="100" value="50" aria-label="Wipe between the two runs"></div>
 <p class="note rv" id="ocap"></p></section>
 
-<section data-s="Next"><div class="sh rv"><span class="eyebrow">Proposed · not built or simulated yet</span><h2>Next: the <em>balance package.</em></h2><p class="lede">Measured on the Floor package (grey) against the proposed shape (blue dashed). The goal is to cut chassis lift, finish the floor and move the balance forward before touching the wings. Click a drawing to enlarge it.</p></div>
-<div class="v2g" id="omods"></div>
-<div class="glass panel rv"><ol class="v2n">
-<li>Centre keel: the centre still ends in a 240 mm wall at the floor entrance (Cp +0.38). Replace it with an S-shaped ramp, about 20° at most, out to 300 mm either side.</li>
-<li>Nose and chassis top 20–30 mm lower, with a smooth rise into the cockpit. This targets the chassis front lift.</li>
-<li>Diffuser: keep 12° all the way to the exit instead of the 30° kick in the last 150 mm, add a 12 mm Gurney, and place the beam wing just above and behind the exit.</li>
-<li>Sidepods: remove the bulge, start the taper at 2.5 m and keep it under about 13°. Use radiused corners on the undercut.</li>
-<li>Rear wing: add 2–3° of flap or a 10 mm Gurney last, once the balance has moved forward.</li>
-</ol></div></section>
+<section data-s="Next"><div class="sh rv"><span class="eyebrow">Proposed · not built or simulated yet</span><h2>Next: <em>clean up the suspension.</em></h2><p class="lede">The drawings below were the design studies for the Pull-rod package, measured on the Floor package (grey) against the proposed shape (blue dashed). The keel, sidepod taper and undercut went into the Pull-rod package; the lower nose and the beam wing are still open, and the diffuser got a kick instead of the 12° exit. Click a drawing to enlarge it.</p></div> <div class="v2g" id="omods"></div> <div class="glass panel rv"><ol class="v2n"> <li>Suspension legs: give the pull rods and wishbones aerofoil sections, about 3:1 chord to thickness, lined up with the local flow. This is the biggest single loss of the Pull-rod package.</li> <li>Keel front: the pressure peak moved forward to 1.6–1.8 m. Round the keel leading edge and start the entry ramp earlier and more gently.</li> <li>Diffuser kick: it pulls less at the outer exit than the Floor package. Try a smaller kick angle, or remove it and add a 10–12 mm Gurney at the exit.</li> <li>Nose and chassis top 20–30 mm lower ahead of the cockpit: still the largest source of lift and drag.</li> <li>Rear wing: 2–3° more flap last, once the balance has moved forward.</li> </ol></div></section>
 
 <section data-s="Method"><div class="sh rv"><h2>Same setup, every stage.</h2><p class="lede">Only the geometry changes between runs, so the differences come from the car.</p></div>
 <div class="meth">
 <div class="glass rv"><div class="k">k-ω SST</div><h3>OpenFOAM simpleFoam</h3><small>Steady RANS, 2,000 iterations, forces averaged over iterations 1000–2000.</small></div>
-<div class="glass rv"><div class="k">5.1–5.5M</div><h3>snappyHexMesh</h3><small>Baseline 5.11M, Low-drag body 5.46M, Floor package 5.25M cells. Half car with a symmetry plane.</small></div>
+<div class="glass rv"><div class="k">5.1–5.5M</div><h3>snappyHexMesh</h3><small>Baseline 5.11M, Low-drag body 5.46M, Floor package and Pull-rod package 5.25M cells each. Half car with a symmetry plane.</small></div>
 <div class="glass rv"><div class="k">40 mm</div><h3>Same floor clearance</h3><small>Moving road and rotating wheels. To keep 40 mm under the floor on the new body, the tyres sit 15.5 mm into the road.</small></div>
-<div class="glass rv"><div class="k">±0.03</div><h3>Run-to-run scatter</h3><small>Cd moves about ±0.025 and Cl about ±0.03 around the mean, so the Low-drag body to Floor package drag change (−2 %) is within the noise. The downforce change is not.</small></div>
+<div class="glass rv"><div class="k">±0.03</div><h3>Run-to-run scatter</h3><small>Cd moves about ±0.025 and Cl about ±0.03 around the mean, so the Low-drag body to Floor package drag change (−2 %) is within the noise. The downforce change is not. On the Pull-rod package run Cd varies ±0.013 and Cl ±0.024 (1 std), so its drag rise (+0.023) is under two standard deviations.</small></div>
 </div></section>
 <section data-s="Still to come"><div class="sh rv"><h2>Still to come.</h2></div><div class="slots" data-slots="aeroopt"></div></section>
 <div data-pnav="aeroopt"></div></div></div>
@@ -1423,12 +1415,12 @@ const PR=[
   del:[["Formula car CAD model","done"],["Comparative CFD study","done"],["Interactive car explorer and exploded views","done"],["Aerodynamic performance maps","prog2"]],
   slots:[["Ride height and rake sweep","How floor downforce and balance change with ride height."],["Lap-time impact","Setup differences turned into lap time on reference circuits."]],
   art:'video'},
- {id:"aeroopt",cat:"Motorsport / CFD optimisation",no:"05",t:"F1 aerodynamic optimisation",slug:"f1-aero-optimisation",nav:"Aero optimisation",short:"One Formula concept improved step by step in CFD, from the balanced baseline to a low-drag body and a reworked floor, with every change measured.",c:"var(--accent)",amb:["#526f82","#8c999f","#adc9da"],
+ {id:"aeroopt",cat:"Motorsport / CFD optimisation",no:"05",t:"F1 aerodynamic optimisation",slug:"f1-aero-optimisation",nav:"Aero optimisation",short:"One Formula concept improved step by step in CFD, from the balanced baseline to a low-drag body, a reworked floor and pull-rod suspension, with every change measured.",c:"var(--accent)",amb:["#526f82","#8c999f","#adc9da"],
   goal:"Improve one Formula concept step by step, changing a few things at a time and measuring each change with the same CFD setup, to add downforce and move the aero balance forward without adding drag.",
   dis:["Motorsport aerodynamics","CFD","Design optimisation","CAD surfacing"],
-  obj:[["Set a baseline with the balanced setup","done"],["Cut drag with a new, smaller body","done"],["Recover floor downforce with a reworked floor and diffuser","done"],["Move the balance to 30–45 % front","prog2","15 % so far"],["Reach L/D above 1.5","prog2","1.28 so far"],["Check the final package on a second mesh","plan"]],
-  del:[["Three CFD-measured stages","done"],["Part-by-part change analysis","done"],["Balance package design","prog2","proposed, not built yet"]],
-  slots:[["Balance package (v4)","Keel S-ramp, lower nose and chassis top, 12° diffuser to the exit with a Gurney and beam wing, tighter sidepods, then flap angle."],["Mesh check","A coarse and a fine mesh on the final package."]],
+  obj:[["Set a baseline with the balanced setup","done"],["Cut drag with a new, smaller body","done"],["Recover floor downforce with a reworked floor and diffuser","done"],["Fit pull-rod suspension, keel and sidepod changes","done"],["Move the balance to 30–45 % front","prog2","19 % so far"],["Reach L/D above 1.5","prog2","1.28 best so far"],["Check the final package on a second mesh","plan"]],
+  del:[["Four CFD-measured stages","done"],["Part-by-part change analysis","done"],["Pull-rod package: suspension, keel, sidepods, diffuser kick","done"]],
+  slots:[["Suspension fairings","Aerofoil-section pull rods and wishbones, the biggest loss of the Pull-rod package."],["Keel and nose","Rounded keel leading edge, a gentler entry ramp, a lower nose and chassis top."],["Mesh check","A coarse and a fine mesh on the final package."]],
   art:'video'},
  {id:"airfoil",cat:"Aerodynamics / Computational engineering",no:"01",t:"Airfoil design and optimization",slug:"airfoil-design",sub:"Case study 01: DRS and wing stall",nav:"Airfoil",short:"NACA profiles and new geometries for the best lift-to-drag. Case study 01: a stalled two-element rear wing reshaped into one that stays attached, tested with DRS closed and open.",c:"var(--accent)",amb:["#cbd2d6","#647a89","#8c999f"],
   goal:"Design, analyse and optimise airfoil geometries for a defined aircraft application, investigating how shape, thickness, camber, angle of attack and airspeed affect lift, drag and stall.",
@@ -2323,9 +2315,12 @@ const OS=[
   parts:[.067,-.501,.100,-.732,.102,-.536,.277,.780,.122,.041,.120,.011]},
  {id:'f1v3',tag:'Stage 2 · v3',n:'Floor package',v:'v3',A:1.189,CdA:.795,ClA:1.021,f:.153,mesh:'5.25M',
   t:'The v2 floor reworked: diffuser ramp limited to 12°, two strakes per side, floor edge wings and a keel nose ramp. Floor downforce up 18 % and front-wheel drag nearly halved. The centre keel still ends in a wall, and chassis lift kept rising.',
-  parts:[.067,-.499,.072,-.864,.102,-.525,.306,.817,.068,.056,.115,-.013]}];
+  parts:[.067,-.499,.072,-.864,.102,-.525,.306,.817,.068,.056,.115,-.013]},
+ {id:'f1v4',tag:'Stage 3 · pull rods',n:'Pull-rod package',v:'Stage 3',A:1.189,CdA:.823,ClA:.994,f:.19,mesh:'5.25M',
+  t:'The Floor package with pull-rod suspension front and rear, a new keel, a coke-bottle sidepod taper with an undercut and a kick at the diffuser exit. The best balance so far, 19 % front, but 3.5 % more drag and 2.7 % less downforce than the Floor package: the pull rods add drag and lift around the wheels, and the keel moved the floor pressure peak forward instead of removing it.',
+  parts:[.066,-.501,.068,-.851,.098,-.509,.320,.825,.098,.128,.137,.014]}];
 for(const s of OS)s.LD=s.ClA/s.CdA;
-const OCOL=['color-mix(in srgb,var(--fg) 30%,transparent)','color-mix(in srgb,var(--accent) 55%,var(--bg))','var(--accent)'];
+const OCOL=['color-mix(in srgb,var(--fg) 30%,transparent)','color-mix(in srgb,var(--accent) 45%,var(--bg))','var(--accent)','color-mix(in srgb,var(--accent) 55%,var(--ink))'];
 const OPN=['Front wing and nose','Floor and diffuser','Rear wing','Chassis and sidepods','Front wheels','Rear wheels'];
 let ocur=-1;const OQ=.5*1.225*(250/3.6)**2;
 $('oseg').insertAdjacentHTML('beforeend',OS.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s.n}</button>`).join(''));
@@ -2347,12 +2342,12 @@ function oBal(){const s=OS[ocur],sv=$('obal'),W=sv.clientWidth;if(!W||!s)return;
  <text x="${x1}" y="${gy+24}" text-anchor="middle">front ${kg(fr)} kg</text><text x="${x2}" y="${gy+24}" text-anchor="middle">rear ${kg(rr)} kg</text>`}
 function oProg(){const M=[['Drag area CdA','m², lower is better','CdA',3],['Downforce area −ClA','m², higher is better','ClA',3],['Lift-to-drag','higher is better','LD',2],['Front share','% of downforce, target 30–45 %','f',0]];
  $('oprog').innerHTML=M.map(m=>{const v=OS.map(s=>m[2]=='f'?s.f*100:s[m[2]]),lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.35||1,y0=lo-pad,y1=hi+pad;
-  const X=i=>12+i*((260-24)/2),Y=x=>132-(x-y0)/(y1-y0)*104;
+  const X=i=>14+i*((260-28)/(OS.length-1)),Y=x=>132-(x-y0)/(y1-y0)*104;
   const pts=v.map((x,i)=>`${X(i)},${Y(x)}`).join(' ');
-  return `<div class="glass rv in"><h4>${m[0]}</h4><small>${m[1]}</small><svg viewBox="0 0 260 155">${m[2]=='f'?`<path d="M0 ${Y(0)}H260" stroke="color-mix(in srgb,var(--fg) 18%,transparent)" stroke-dasharray="3 4"/>`:''}<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="5" fill="${OCOL[i]}" stroke="var(--bg)" stroke-width="2"/><text x="${X(i)}" y="${Y(x)-12}" text-anchor="${i==0?'start':i==2?'end':'middle'}" style="fill:var(--ink);font-weight:500">${m[2]=='f'?(x>0?'+':'')+fmt(x,0)+' %':fmt(x,m[3])}</text><text x="${X(i)}" y="148" text-anchor="${i==0?'start':i==2?'end':'middle'}">${['Baseline','Low-drag','Floor pkg'][i]}</text>`).join('')}</svg></div>`}).join('')}
+  return `<div class="glass rv in"><h4>${m[0]}</h4><small>${m[1]}</small><svg viewBox="0 0 260 155">${m[2]=='f'?`<path d="M0 ${Y(0)}H260" stroke="color-mix(in srgb,var(--fg) 18%,transparent)" stroke-dasharray="3 4"/>`:''}<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="5" fill="${OCOL[i]}" stroke="var(--bg)" stroke-width="2"/><text x="${X(i)}" y="${Y(x)-12}" text-anchor="${i==0?'start':i==OS.length-1?'end':'middle'}" style="fill:var(--ink);font-weight:500">${m[2]=='f'?(x>0?'+':'')+fmt(x,0)+' %':fmt(x,m[3])}</text><text x="${X(i)}" y="148" text-anchor="${i==0?'start':i==OS.length-1?'end':'middle'}">${['Baseline','Low-drag','Floor','Pull-rod'][i]}</text>`).join('')}</svg></div>`}).join('')}
 $('olg').innerHTML=OS.map((s,i)=>`<span><i style="background:${OCOL[i]}"></i>${s.n}</span>`).join('');
-function oParts(){const md=.32,ml=1.0;
- $('oparts').innerHTML=`<div class="hd"><span>Part</span><span>Drag area, m²</span><span>← downforce · lift →</span></div>`+OPN.map((n,k)=>`<div class="pr"><span>${n}</span><div class="bs">${OS.map((s,i)=>{const d=s.parts[k*2];return `<div class="b" title="${s.n}: CdA ${fmt(d,3)} m²"><i data-w="${d/md*100}" style="left:0;width:0;background:${OCOL[i]}"></i></div>`}).join('')}</div><div class="bs l">${OS.map((s,i)=>{const l=s.parts[k*2+1],w=Math.abs(l)/ml*50;return `<div class="b" title="${s.n}: ${l<0?'−ClA '+fmt(-l,3):'+ClA '+fmt(l,3)} m²"><i data-w="${w}" data-l="${l<0?50-w:50}" style="left:50%;width:0;background:${l<0?OCOL[i]:'color-mix(in srgb,var(--red) '+(40+i*30)+'%,transparent)'}"></i></div>`}).join('')}</div></div>`).join('');
+function oParts(){const md=.34,ml=1.0;
+ $('oparts').innerHTML=`<div class="hd"><span>Part</span><span>Drag area, m²</span><span>← downforce · lift →</span></div>`+OPN.map((n,k)=>`<div class="pr"><span>${n}</span><div class="bs">${OS.map((s,i)=>{const d=s.parts[k*2];return `<div class="b" title="${s.n}: CdA ${fmt(d,3)} m²"><i data-w="${d/md*100}" style="left:0;width:0;background:${OCOL[i]}"></i></div>`}).join('')}</div><div class="bs l">${OS.map((s,i)=>{const l=s.parts[k*2+1],w=Math.abs(l)/ml*50;return `<div class="b" title="${s.n}: ${l<0?'−ClA '+fmt(-l,3):'+ClA '+fmt(l,3)} m²"><i data-w="${w}" data-l="${l<0?50-w:50}" style="left:50%;width:0;background:${l<0?OCOL[i]:'color-mix(in srgb,var(--red) '+(35+i*20)+'%,transparent)'}"></i></div>`}).join('')}</div></div>`).join('');
  const run=()=>{for(const b of $('oparts').querySelectorAll('i')){b.style.width=b.dataset.w+'%';if(b.dataset.l)b.style.left=b.dataset.l+'%'}};
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.2}).observe($('oparts'))}
 oParts();
@@ -2364,9 +2359,19 @@ const OFV=[['cp_bottom','Underside','Underside pressure, nose on the left. The k
  ['cp_34front','Surface, front','Surface pressure from the front. The nose and chassis top are still red: the chassis lift is the next target.'],
  ['cp_34rear','Surface, rear','Surface pressure from the rear.']];
 $('ofv').insertAdjacentHTML('beforeend',OFV.map((f,i)=>`<button data-i="${i}" aria-pressed="${!i}">${f[1]}</button>`).join(''));
-function oFlow(i){const f=OFV[i];for(const b of $('ofv').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);segThumb('ofv','ofthumb');
- $('oca').src=`media/cmp_${f[0]}_v2.jpg`;$('ocb').src=`media/cmp_${f[0]}_v3.jpg`;$('oca').alt=`Low-drag body (v2): ${f[1]}`;$('ocb').alt=`Floor package (v3): ${f[1]}`;$('ocap').textContent=f[2]}
+const OFP=[['v2','v3','Low-drag body','Floor package'],['v3','v4','Floor package','Pull-rod package']];let ofp=1,ocf=0;
+const OFV4=['Underside pressure, nose on the left. The red patch at the keel front now starts further forward (1.6–1.8 m) and the diffuser start pulls a little harder.',
+ 'Velocity 2 cm above the road. Look for the slower streaks behind the tyres and the new pull-rod legs.',
+ 'Centreline pressure. The new keel moved the stagnation forward rather than removing it.',
+ 'Velocity 0.35 m from the centreline: the slow air under the new undercut and around the suspension legs.',
+ 'Wake 0.5 m behind the car.',
+ 'Surface pressure from the front. Red on the front faces of the pull rods and wishbones is drag.',
+ 'Surface pressure from the rear: the new coke shape and rear suspension, where the extra chassis and rear-wheel drag comes from.'];
+function oFlow(i){ocf=i;const f=OFV[i],p=OFP[ofp];for(const b of $('ofv').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);segThumb('ofv','ofthumb');
+ $('oca').src=`media/cmp_${f[0]}_${p[0]}.jpg`;$('ocb').src=`media/cmp_${f[0]}_${p[1]}.jpg`;$('oca').alt=`${p[2]}: ${f[1]}`;$('ocb').alt=`${p[3]}: ${f[1]}`;$('ocl').textContent=p[2];$('ocrr').textContent=p[3];$('ocap').textContent=ofp?OFV4[i]:f[2]}
 $('ofv').onclick=e=>{const b=e.target.closest('button');if(b)oFlow(+b.dataset.i)};
+$('ofp').insertAdjacentHTML('beforeend',OFP.map((p,i)=>`<button data-i="${i}" aria-pressed="${i==OFP.length-1}">${p[2]} → ${p[3]}</button>`).join(''));
+$('ofp').onclick=e=>{const b=e.target.closest('button');if(!b)return;ofp=+b.dataset.i;for(const x of $('ofp').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);segThumb('ofp','ofpthumb');oFlow(ocf)};
 $('ocr').oninput=()=>$('ocmp').style.setProperty('--x',$('ocr').value+'%');
 oFlow(0);
 const OM=[['1_nose_top','Nose and chassis top, side view on the centreline'],['2_keel_front','Centre keel front: wall to S-shaped ramp'],['3_diffuser','Diffuser: 12° to the exit with a Gurney'],['3b_beam_wing','Beam wing relative to the diffuser exit'],['4_coke','Sidepod taper (coke bottle), top view'],['5_sidepod','Sidepod undercut, section at 2.4 m']];
@@ -2394,7 +2399,7 @@ function oCar(){const T=window.THREE,cv=$('ocar'),st=$('ostage');
   const D=dist*(st.clientWidth/st.clientHeight<1.2?1.12:1);cam.position.set(Math.sin(yaw)*Math.cos(pitch)*D,hgt+Math.sin(pitch)*D,Math.cos(yaw)*Math.cos(pitch)*D);cam.lookAt(0,hgt,0);R.render(sc,cam)})(performance.now());
  OX.show(ocur)}
 new IntersectionObserver(e=>{if(e[0].isIntersecting)oInit()},{rootMargin:'300px'}).observe($('ostage'));
-oPick(2);
+oPick(3);
 
 
 /* =========== ABOUT: content (edit here) =========== */
