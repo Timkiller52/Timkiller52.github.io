@@ -2604,7 +2604,7 @@ $('wlp').oninput=()=>{wprice=+$('wlp').value/100;wFuel()};
 wFuel();
 /* 3D tip viewer, CFD surface pressure */
 const B7={};
-function loadB7(T,name){return (B7[name]||(B7[name]=fetch(`media/b738_${name}.bin`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))).then(buf=>{
+function loadB7(T,name){return (B7[name]||(B7[name]=fetch(`media/b738_${name}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const t=atob(j.b64),u=new Uint8Array(t.length);for(let k=0;k<t.length;k++)u[k]=t.charCodeAt(k);return u.buffer}))).then(buf=>{
  const h=new Uint32Array(buf,0,4),nv=h[0],nt=h[1],f=new Float32Array(buf,16,6),q=new Uint16Array(buf,40,nv*3),c=new Uint8Array(buf,40+nv*6,nv*3);let o=40+nv*9;if(o%2)o++;
  const ix=h[2]?new Uint32Array(buf.slice(o,o+nt*12)):new Uint16Array(buf,o,nt*3);
  const P=new Float32Array(nv*3),C=new Float32Array(nv*3);for(let k=0;k<nv*3;k++){const a=k%3;P[k]=f[a]+q[k]/65535*(f[a+3]-f[a]);C[k]=Math.pow(c[k]/255,2.2)}
