@@ -944,6 +944,39 @@ html,body{overflow-x:clip}
 .mproj{margin:6px 0 10px}.mproj>a{display:flex;gap:10px;align-items:baseline;font:500 15.5px/1.3 var(--font-sans);color:var(--ink);text-decoration:none}.mproj>a:hover{color:var(--accent)}
 .mproj .msub{margin:6px 0 0 30px}
 @media(max-width:960px){nav.top{left:12px;transform:none;width:calc(100% - 86px)}.mbtn{left:auto;right:12px}.mpanel{right:12px}}
+#wlvbox{min-height:0;background:#fff}
+.wlcam{position:absolute;right:12px;top:10px;margin:0;padding:3px}.wlcam button{min-height:34px;padding:0 14px;font-size:13px}
+.wlleg{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:auto 120px;gap:2px 8px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--mute)}
+.wlleg i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#053061,#2166ac,#4393c3,#92c5de,#f7f7f7,#f4a582,#d6604d,#b2182b,#67001f)}
+.wlleg b{grid-column:2;display:flex;justify-content:space-between;font-weight:400}.wlleg em{font-style:normal}
+.wlbars .glass{padding:18px 18px 14px}
+.wlbars svg text{font-family:var(--font-mono);font-size:10.5px;fill:var(--mute)}
+.wlbud{display:grid;gap:10px}
+.wlbud .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px}
+.wlbud .r.hd{font-size:12px;color:var(--mute)}
+.wlbud .tr{position:relative;height:22px;background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:6px;overflow:hidden}
+.wlbud .tr i{position:absolute;top:0;bottom:0;border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.wlbud .tr b{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:500 11.5px var(--font-mono);color:var(--ink)}
+.wlbud .nt{font-family:var(--font-mono);font-size:13px;text-align:right}
+.wlbud .nt.up{color:var(--accent)}.wlbud .nt.dn{color:var(--red)}
+.wlcalc .wlrow{display:flex;flex-wrap:wrap;gap:10px 14px}.wlcalc .seg{margin-bottom:0}
+.wlsl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:20px 0 6px}
+.wlsl label{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.wlsl input{width:100%;accent-color:var(--ink)}.wlsl b{font:500 14px var(--font-mono);color:var(--ink);text-align:right}
+.wlbig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.wlbig div{padding:16px 0 0;border-top:1px solid var(--edge)}
+.wlbig span{display:block;font-size:12px;color:var(--mute)}
+.wlbig strong{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.025em;color:var(--ink);margin-top:4px}
+.wlbig strong.dn{color:var(--red)}.wlbig small{font-size:12px;color:var(--mute)}
+.wlfb{display:grid;gap:8px;margin-top:22px}
+.wlfb .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:14px;cursor:pointer}
+.wlfb .r.on{font-weight:600}
+.wlfb .tr{position:relative;height:18px}
+.wlfb .tr::before{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--edge)}
+.wlfb .tr i{position:absolute;top:0;bottom:0;border-radius:4px;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.wlfb .v{font-family:var(--font-mono);font-size:13px;text-align:right}
+@media (max-width:900px){.wlbig{grid-template-columns:repeat(2,minmax(0,1fr))}.wlsl{grid-template-columns:1fr}.wlbud .r{grid-template-columns:7em minmax(0,1fr) minmax(0,1fr) 4.5em;gap:8px;font-size:13px}.wlfb .r{grid-template-columns:7em minmax(0,1fr) 6.5em}}
+@media (max-width:560px){.wlbars{grid-template-columns:1fr}.wlleg{display:none}.wlbud .r{grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);}.wlbud .nt{display:none}}
 </style>
 </head>
 <body>
@@ -1275,7 +1308,51 @@ html,body{overflow-x:clip}
 <div data-pnav="turbofan"></div></div></div>
 
 <div class="view" data-view="winglet"><div class="wrap"><div data-head="winglet"></div>
-<section data-s="Results"><div class="sh rv"><h2>Results.</h2><p class="lede">This project is in progress. Its results, figures and interactive tool will appear here once it is complete.</p></div><div class="slots" data-slots="winglet"></div></section>
+<section data-s="Tips" id="wltips"><div class="sh rv"><span class="eyebrow">No winglet → Wingtip fence → Vertical endplate → Blended winglet → Split tip</span><h2>One aircraft, <em>five wingtips.</em></h2><p class="lede">The same Boeing 737-800 geometry run in OpenFOAM with five different wingtips, on the same mesh settings, then compared at equal lift. The surface colour is the CFD pressure coefficient. Pick a tip, then drag to orbit.</p></div>
+<div class="glass seg rv" id="wlseg" role="group" aria-label="Choose a wingtip"><span class="thumb" id="wlthumb"></span></div>
+<div class="ox rv">
+<div class="glass ostage" id="wlstage"><canvas id="wlcar" aria-label="3D model of the 737-800 with the selected wingtip, coloured by surface pressure"></canvas><div class="glass chip" id="wlchip"></div><div class="hint" id="wlhint">Loading 3D model…</div>
+<div class="glass seg wlcam" id="wlcam" role="group" aria-label="Choose the view"><span class="thumb" id="wlcthumb"></span><button data-v="0" aria-pressed="true">Wingtip</button><button data-v="1" aria-pressed="false">Aircraft</button></div>
+<div class="wlleg" aria-hidden="true"><span>Cp</span><i></i><b><em>−1.2</em><em>−0.3</em><em>+0.6</em></b></div></div>
+<div class="glass panel">
+<span class="eyebrow" id="wltag"></span><h3 id="wlname" style="font-size:clamp(24px,2.4vw,32px);margin:4px 0 10px"></h3><p class="small muted" id="wltxt" style="margin:0 0 18px;min-height:4.5em"></p>
+<div class="okp num" id="wlkp"></div>
+</div></div></section>
+
+<section data-s="Drag"><div class="sh rv"><h2>Drag at <em>equal lift.</em></h2><p class="lede">Each tip adds a little lift at the same angle, so every result is moved along its own drag polar to the same lift coefficient, CL 0.5. All four tips weaken the tip vortex and cut induced drag. Only two of them cut total drag. Hover a bar for its value.</p></div>
+<div class="oprog num wlbars" id="wlbars"></div>
+<div class="glass panel rv" style="margin-top:18px"><h3 style="margin:0 0 6px">A winglet only pays if its own drag is smaller than what it removes.</h3><p class="small muted" style="margin:0 0 14px">Drag counts at CL 0.5 (1 count = 0.0001 CD). Left: the extra pressure and friction drag carried by the tip itself, against the plain tip. Right: the induced drag it removes, measured from the cross-flow energy in the wake 11 m behind the tip.</p>
+<div class="wlbud num" id="wlbud"></div>
+<p class="note">The fence is too small to change the spanload and mostly adds wetted area and a junction. The endplate's force tilts backwards: it is set at too much incidence (it needs toe-out), with a strong suction peak (Cp ≈ −3.4) and separated flow at its corner. The blended winglet removes that corner. The split tip removes the most induced drag, but its lower element adds drag and 110 kg.</p></div></section>
+
+<section data-s="Animations"><div class="sh rv"><h2>The flow, <em>in motion.</em></h2><p class="lede">Rendered from the CFD results: surface pressure, streamlines leaving the wingtip and the tip-vortex cores.</p></div>
+<div class="glass seg rv" id="wlvseg" role="group" aria-label="Choose an animation"><span class="thumb" id="wlvthumb"></span></div>
+<div class="vid still rv" id="wlvbox"><video id="wlv" muted loop playsinline preload="none"></video></div><p class="note rv" id="wlvcap"></p></section>
+
+<section data-s="Vortex"><div class="sh rv"><h2>Where the <em>vortex</em> goes.</h2><p class="lede">With no winglet the tip vortex carries a circulation of about 77 m²/s, 75 % of an elliptic wing's, and sits at 92 % of the semi-span. The blended winglet spreads the vorticity, so the vortex is weaker, further out (15.4 m from the centreline instead of 14.7 m) and higher. Click a figure to enlarge it.</p></div>
+<div class="v2g" id="wlfig"></div></section>
+
+<section data-s="Fuel"><div class="sh rv"><h2>What it saves, <em>in fuel, money and CO₂.</em></h2><p class="lede">The drag change at equal lift is carried onto a realistic cruise drag level for a 737-800 (L/D 17), with the weight of each device and its wing reinforcement included. Pick a tip and a fleet size.</p></div>
+<div class="glass panel rv wlcalc">
+<div class="wlrow"><div class="glass seg" id="wlfseg" role="group" aria-label="Choose a wingtip"><span class="thumb" id="wlfthumb"></span></div>
+<div class="glass seg" id="wlnseg" role="group" aria-label="Choose a fleet"><span class="thumb" id="wlnthumb"></span></div></div>
+<div class="wlsl"><label><span>Aircraft</span><input type="range" id="wln" min="0" max="1000" value="0" aria-label="Number of aircraft"><b id="wlnv" class="num"></b></label>
+<label><span>Fuel price</span><input type="range" id="wlp" min="60" max="160" value="103" aria-label="Fuel price in dollars per kilogram"><b id="wlpv" class="num"></b></label></div>
+<div class="wlbig" id="wlbig"></div>
+<p class="small muted" id="wlrng" style="margin:14px 0 0"></p>
+<div class="wlfb num" id="wlfb"></div>
+<p class="note">Assumptions: 2,500 kg of fuel per block hour, 80 % of it in cruise where the drag change acts, 2-hour sectors, 3,000 block hours (1,500 flights) per aircraft per year, 3.16 kg of CO₂ per kg of fuel (ICAO). Fuel price default $1.03/kg (IATA Jet Fuel Monitor, December 2026). World fleet: about 4,000 737-800s in service. Each 1 % of block fuel is worth about 75 t of fuel and 240 t of CO₂ per aircraft per year.</p></div>
+<div class="glass panel rv" style="margin-top:18px"><h3 style="margin:0 0 6px">Reality check against airline data.</h3><p class="small muted" style="margin:0">Airlines measured about 3 % (Southwest) to 4–6 % (Air Berlin) less fuel with blended winglets on real 737-800s, and about 2 % more with the split scimitar. The CFD blended winglet, −2.1 % (range −0.4 to −3.9 %), sits at the low end. That is expected for a hand-drawn tip that was not optimised for toe, twist and camber, and run at low speed. Its induced-drag cut, −15.5 %, is the same size as in-service devices: what separates it from a production winglet is the device's own drag.</p></div></section>
+
+<section data-s="Method"><div class="sh rv"><h2>How it was simulated.</h2><p class="lede">Twenty runs on a laptop, every tip on the same mesh settings, so the differences come from the tip.</p></div>
+<div class="meth">
+<div class="glass rv"><div class="k">k-ω SST</div><h3>OpenFOAM simpleFoam</h3><small>Steady, incompressible RANS with wall functions. 80 m/s at sea level, Re ≈ 2.1×10⁷ on the 3.96 m mean chord. Half aircraft with a symmetry plane.</small></div>
+<div class="glass rv"><div class="k">1.54M</div><h3>Two meshes</h3><small>Coarse 0.48M cells at α 0°, 3° and 6° for every tip, fine 1.54M cells at α 3° with prism layers and a refinement box along the vortex path. Lift changes under 0.2 % between them.</small></div>
+<div class="glass rv"><div class="k">CL 0.5</div><h3>Equal lift</h3><small>Each fine result is moved to CL 0.5 along its polar, with two slopes for a lower and an upper bound. Induced drag is measured on its own from the wake (a Trefftz-plane estimate).</small></div>
+<div class="glass rv"><div class="k">+70</div><h3>Limits</h3><small>Solid nacelles add about 70 drag counts to every tip alike, so only the differences are used. Low speed (Mach 0.24), not the Mach 0.78 cruise. Drag differences on one mesh are more reliable than absolute drag.</small></div>
+</div></section>
+
+<section data-s="Still to come"><div class="sh rv"><h2>Still to come.</h2></div><div class="slots" data-slots="winglet"></div></section>
 <div data-pnav="winglet"></div></div></div>
 
 
@@ -1436,12 +1513,12 @@ const PR=[
   del:[["Functional simulator with interactive dashboard","done"],["Thermodynamic diagrams","done"],["Engine schematics and 3D models","done"],["Performance comparison graphs","done"]],
   slots:[["Interactive simulator dashboard","Set the engine and flight condition, read thrust, TSFC and efficiencies."],["T-s and h-s diagrams","The real cycle with component losses, station by station."],["Flight envelope maps","Thrust and TSFC across altitude and Mach."],["Engine comparison","Simulator against published data for real engines."]],
   art:'engine'},
- {id:"winglet",cat:"Aircraft aerodynamics / CFD",no:"03",t:"Winglet efficiency study",slug:"winglet-efficiency",nav:"Winglet",short:"How winglet height, cant, sweep and curvature cut induced drag, and what that saves in fuel.",c:"var(--accent)",amb:["#0b6e66","#1d4f9c","#2a6a7a"],
-  goal:"Compare a plain wing with several winglet configurations to find the most effective geometry for reducing induced drag, weighing aerodynamic gains against structural weight and estimated fuel savings.",
+ {id:"winglet",cat:"Aircraft aerodynamics / CFD",no:"03",t:"Boeing 737-800 wingtip study",slug:"winglet-efficiency",nav:"Wingtips",short:"Five wingtips on a Boeing 737-800 in OpenFOAM, compared at equal lift, then turned into fuel, money and CO₂ for one aircraft, an airline and the world fleet. The blended winglet cuts drag 2.5 % and fuel 2.1 %.",c:"var(--accent)",amb:["#0b6e66","#1d4f9c","#2a6a7a"],
+  goal:"Compare a plain wingtip with four tip devices on the same 737-800, at equal lift, to find which one cuts total drag once its own drag and weight are counted, and what that is worth in fuel, money and CO₂.",
   dis:["Aerodynamics","Aircraft design","CFD","Fluid mechanics","Engineering optimisation"],
-  obj:[["Establish a reference wing without winglets","plan"],["Design multiple winglet configurations","plan"],["Analyse wingtip vortex formation and intensity","plan"],["Quantify induced drag reduction at equal lift","plan"],["Evaluate L/D improvements","plan"],["Estimate fuel and range improvements","plan"],["Identify structural and aerodynamic trade-offs","plan"]],
-  del:[["Comparative aerodynamic study","plan"],["Optimised winglet geometry","plan"],["3D CAD models","plan"],["CFD visualisations","plan"],["Fuel-saving analysis","plan"]],
-  slots:[["3D CAD models","Reference wing and every winglet configuration."],["Tip vortex visualisations","Vorticity behind each configuration from CFD."],["Induced drag at equal lift","Drag polars for every winglet against the plain wing."],["Fuel and range","Savings on a reference mission, net of the weight penalty."]],
+  obj:[["Establish a reference aircraft without winglets","done"],["Model four wingtip devices on the same wing","done"],["Analyse tip-vortex formation and intensity","done"],["Compare drag and induced drag at equal lift","done"],["Weigh the structural price: bending moment and mass","done"],["Estimate fuel, cost and CO₂ for an aircraft, an airline and the world fleet","done"],["Check the results against airline data","done"]],
+  del:[["Twenty CFD runs on two meshes","done"],["Five tips compared at equal lift","done"],["3D models coloured by surface pressure","done"],["CFD animations","done"],["Fuel, cost and CO₂ model","done"]],
+  slots:[["Cruise Mach number","A compressible run at Mach 0.78, where winglet sweep and wave drag also matter."],["Winglet design iteration","2–4° of toe-out on the blended winglet and endplate, and a faired fence junction, to recover the device drag."],["Flow-through nacelles","Remove the 70 counts the solid nacelles add to every run."],["Exact equal-lift runs","Fine-mesh runs at the exact angle for CL 0.5, to remove the range on each result."]],
   art:'wing'}
 ];
 const ORDER=["airfoil","turbofan","winglet","racecar","aeroopt"]; // reading order (project numbers)
@@ -1464,7 +1541,7 @@ const href=id=>P[id]&&P[id].slug?'#/projects/'+P[id].slug:'#/'+id;
 $('nav').innerHTML=[['projects','Work'],['lab','Lab'],['about','About'],['resume','Résumé']].map(([r,t])=>`<a href="#/${r}" data-r="${r}">${t}</a>`).join('');
 
 /* ---- research grid (home) ---- */
-const M3={airfoil:['wing','Fig. — NACA 4412 + 2410 wing · own CFD geometry'],turbofan:['engine','Fig. — Two-spool turbofan · parametric concept'],winglet:['winglet','Fig. — Blended winglet · concept model'],racecar:['gt','Fig. — McLaren 750S, GT category · CFD geometry'],aeroopt:['car3','Fig. — Formula concept, front wing package · own CAD']};
+const M3={airfoil:['wing','Fig. — NACA 4412 + 2410 wing · own CFD geometry'],turbofan:['engine','Fig. — Two-spool turbofan · parametric concept'],winglet:['winglet','Fig. — Boeing 737-800, blended winglet · CFD surface pressure'],racecar:['gt','Fig. — McLaren 750S, GT category · CFD geometry'],aeroopt:['car3','Fig. — Formula concept, front wing package · own CAD']};
 $('bento').innerHTML=ORDER.map((id,i)=>{const p=P[id],[sc,sl]=stat(p),m=M3[id]||['',''];
  const art=p.art=='video'||M3[id]?'':(ART[p.art]||'');
  return `<a class="pc rp rv" href="${href(id)}" data-cursor="view"><div class="art"${m[0]?` data-m3="${m[0]}"`:''}>${art}<span class="m3c">${m[1]}</span></div><div class="rmeta"><span class="mono">${p.no}</span><span class="mono dim">${p.cat}</span><span class="st ${sc}">${sl}</span></div><h3>${p.t}<span class="ar" aria-hidden="true">↗</span></h3><p class="small dim">${p.short}</p></a>`}).join('');
@@ -1477,7 +1554,7 @@ const LAB=[['L.01','Airfoil geometry explorer','NACA 4-digit sections with cambe
  ['L.03','Turbofan cycle simulator','Two-spool, station-by-station cycle: thrust, TSFC and efficiencies.','Functional','fn','#/projects/turbofan-simulator/Simulator'],
  ['L.04','DRS wing viewer','The Project 01 wing in 3D, DRS closed and open, with CFD slices.','CFD data','cfd','#/projects/airfoil-design'],
  ['L.05','Car category explorer','Five cars across three categories and three wing setups, forces and balance, and an exploded view of the CFD geometry.','CFD data','cfd','#/projects/car-aero-categories'],
- ['L.06','Winglet comparison viewer','Baseline, conventional, blended, raked and split tips side by side.','Concept','cc','#/projects/winglet-efficiency']];
+ ['L.06','Wingtip comparison viewer','The Project 03 737-800 in 3D with five wingtips, coloured by CFD surface pressure, with a fuel, cost and CO₂ calculator.','CFD data','cfd','#/projects/winglet-efficiency']];
 const labHTML=LAB.map(l=>`<a class="glass lc rv" href="${l[5]}"><div class="top"><span class="mono dim">${l[0]}</span><span class="tag ${l[4]}">${l[3]}</span></div><h3>${l[1]}</h3><p>${l[2]}</p><span class="ar" aria-hidden="true">↗</span></a>`).join('');
 $('labprev').innerHTML=labHTML;$('labgrid').innerHTML=labHTML;
 /* ---- contact ---- */
@@ -2045,18 +2122,7 @@ function cards3(){const T=window.THREE;
    inner.add(new T.Mesh(geo(m.s),new T.MeshPhysicalMaterial({color:0xb9c1c6,metalness:.95,roughness:.26,clearcoat:.4,side:T.DoubleSide})));inner.add(new T.Mesh(geo(m.f),mt(new T.Color(acc()),{metalness:.5,roughness:.32})));
    const gl=mt(0xd2d7da,{metalness:.85,roughness:.3});inner.add(new T.Mesh(geo(m.e),gl));inner.add(new T.Mesh(geo(m.ec),gl));
    root.add(s);root.userData.h=.45;return 2.7})},
-  winglet(root){const naca=(n=64)=>{const pts=[];for(let i=0;i<=n;i++){const x=(1-Math.cos(Math.PI*i/n))/2,t=.12,m=.02,p=.4,yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4),yc=x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*(1-2*p+2*p*x-x*x);pts.push([x,yc+yt])}
-    const lo=[];for(let i=n-1;i>0;i--){const x=pts[i][0];const t=.12,m=.02,p=.4,yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4),yc=x<p?m/p/p*(2*p*x-x*x):m/(1-p)/(1-p)*(1-2*p+2*p*x-x*x);lo.push([x,yc-yt])}return pts.reverse().concat(lo)};
-   const sec=naca(),NS=140,pos=[],idx=[];
-   for(let j=0;j<=NS;j++){const s=j/NS;let y,z,cant;
-    if(s<.8){const f=s/.8;y=f*3.2;z=f*.15;cant=0}else{const f=(s-.8)/.2,a=f*Math.PI/2*.85;y=3.2+.3*Math.sin(a);z=.15+.3*(1-Math.cos(a))+f*.22;cant=a}
-    const c=.85*(1-.55*Math.min(1,s/.8))*(s<.8?1:1-.5*(s-.8)/.2),xo=Math.min(y,3.2)*.33+(s>.8?(s-.8)*1.6:0);
-    for(const [px,pz] of sec){const X=xo+px*c,Lz=pz*c;pos.push(X,y-Math.sin(cant)*Lz,z+Math.cos(cant)*Lz)}}
-   const n=sec.length;for(let j=0;j<NS;j++)for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n,c2=a+n,d=b+n;idx.push(a,b,c2,b,d,c2)}
-   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(pos,3));G.setIndex(idx);G.computeVertexNormals();
-   const w=new T.Mesh(G,mt(0xd6d8d9,{metalness:.7,roughness:.26}));const g=new T.Group();g.add(w);
-   const tip=new T.Mesh(new T.TorusGeometry(.32,.012,8,64,Math.PI*1.6),new T.MeshBasicMaterial({color:new T.Color(acc()),transparent:true,opacity:.7}));tip.position.set(3.2*.33+.75,3.45,.55);tip.rotation.y=Math.PI/2;g.add(tip);root.userData.spin=[[tip,-2]];
-   const wrap=new T.Group();wrap.add(g);g.rotation.x=-Math.PI/2;g.position.set(-.9,0,1.7);wrap.position.y=-.15;root.add(wrap);root.userData.h=.22;return Promise.resolve(4.1)}};
+  winglet(root){return Promise.all([loadB7(T,'body'),loadB7(T,'tip_blended')]).then(([a,b])=>{const m=B7M(T),fr=b7Frame(T);fr.add(b7Mesh(T,a,m),b7Mesh(T,b,m));fr.position.set(-1.96,-.3,0);root.add(fr);root.userData.h=.42;return 5.4})}};
  for(const el of document.querySelectorAll('.pc .art[data-m3]')){
   const cv=document.createElement('canvas');cv.className='m3';el.appendChild(cv);
   const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
@@ -2180,7 +2246,7 @@ function go(){
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor)||document.querySelector(`.view.show section[data-s="${anchor}"]`);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'})},60);
  featScroll();if(typeof aboutScroll=='function')aboutScroll();
 }
-function redraw(){if(route=='aeroopt'){segThumb('oseg','othumb');segThumb('ofv','ofthumb');oProg();oBal()}if(route=='racecar'){thumb();scatter();speed();segThumb('xpseg','xpthumb')}if(route=='airfoil')segThumb('wseg','wthumb');if(route=='turbofan')tfInit()}
+function redraw(){if(route=='winglet'){segThumb('wlseg','wlthumb');segThumb('wlvseg','wlvthumb');segThumb('wlfseg','wlfthumb');segThumb('wlnseg','wlnthumb');segThumb('wlcam','wlcthumb')}if(route=='aeroopt'){segThumb('oseg','othumb');segThumb('ofv','ofthumb');oProg();oBal()}if(route=='racecar'){thumb();scatter();speed();segThumb('xpseg','xpthumb')}if(route=='airfoil')segThumb('wseg','wthumb');if(route=='turbofan')tfInit()}
 addEventListener('hashchange',go);
 for(const el of document.querySelectorAll('footer .ln,footer .rv'))io.observe(el);
 
@@ -2461,6 +2527,117 @@ function oCar(){const T=window.THREE,cv=$('ocar'),st=$('ostage');
  OX.show(ocur)}
 new IntersectionObserver(e=>{if(e[0].isIntersecting)oInit()},{rootMargin:'300px'}).observe($('ostage'));
 oPick(8);
+
+/* =========== PROJECT 03: 737-800 wingtip study =========== */
+const WT=[
+ {id:'none',n:'No winglet',tag:'Baseline · plain wingtip',mass:0,cd:0,cdr:[0,0],cdi:0,sw:0,rbm:0,dp:5,dv:1,ind:116,fuel:0,fr:[0,0],
+  t:'The 737-800 as modelled, with a plain wingtip. At α 3° on the fine mesh: CL 0.516, lift slope 0.082 per degree, statically stable in pitch. The outer wing carries more load than an elliptic spanload, which is why this wing benefits from a tip device. Peak swirl in the tip vortex 11 m behind the tip: 11.5 m/s.'},
+ {id:'fence',n:'Wingtip fence',tag:'Small vertical fence, above and below the tip',mass:40,cd:4.45,cdr:[4.34,4.56],cdi:-2.9,sw:-21,rbm:.3,dp:22,dv:2,ind:112,fuel:4.85,fr:[4.73,4.97],
+  t:'A small fence above and below the tip. It weakens the vortex (peak swirl −21 %), but it is too small to change the spanload, so induced drag falls only 2.9 %. It mostly adds wetted area and a junction: 4.5 % more drag at equal lift.'},
+ {id:'endplate',n:'Vertical endplate',tag:'Upright plate at the tip',mass:180,cd:7.16,cdr:[6.81,7.51],cdi:-5.4,sw:-15,rbm:1.8,dp:31,dv:2,ind:109,fuel:7.95,fr:[7.57,8.33],
+  t:'An upright plate at the tip, as drawn. Induced drag falls 5.4 %, but the plate carries 31 drag counts of its own: its force tilts backwards because it sits at too much incidence, with a strong suction peak and separated flow at the corner. 7.2 % more drag at equal lift.'},
+ {id:'blended',n:'Blended winglet',tag:'Curved transition into an upright winglet',mass:450,cd:-2.50,cdr:[-4.13,-.86],cdi:-15.5,sw:-18,rbm:8,dp:18,dv:3,ind:98,fuel:-2.12,fr:[-3.88,-.36],
+  t:'The best tip. A smooth curve into the winglet removes the corner that separates on the endplate. Induced drag falls 15.5 %, total drag 2.5 % at equal lift. With 450 kg of winglet and reinforcement, block fuel falls about 2.1 %: 106 kg per flight. The price is 8 % more wing root bending.'},
+ {id:'split',n:'Split tip',tag:'Upper winglet plus a lower element',mass:560,cd:-1.43,cdr:[-2.62,-.25],cdi:-19.3,sw:-21,rbm:10.4,dp:19,dv:3,ind:93,fuel:-.83,fr:[-2.11,.45],
+  t:'An upper winglet with a lower element, in the style of the split tips flown on 737s. It removes the most induced drag, 19.3 %, but the lower element adds profile drag and 110 kg more than the blended winglet, so the net gain is smaller: −1.4 % drag and −0.8 % fuel.'}];
+let wcur=-1,wfi=3,wfleet=1,wprice=1.03;
+const pm=(x,d=1)=>(x>0?'+':'')+fmt(x,d);
+$('wlseg').insertAdjacentHTML('beforeend',WT.map((w,i)=>`<button data-i="${i}" aria-pressed="false">${w.n}</button>`).join(''));
+$('wlseg').onclick=e=>{const b=e.target.closest('button');if(b)wPick(+b.dataset.i)};
+function wPick(i){if(i==wcur)return;wcur=i;const w=WT[i];
+ for(const b of $('wlseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);segThumb('wlseg','wlthumb');
+ $('wltag').textContent=w.tag;$('wlname').textContent=w.n;$('wltxt').textContent=w.t;$('wlchip').textContent=`${w.n} · fine mesh · α 3°`;
+ const c=(v,inv,s,d=1)=>!i?'<em class="eq">reference</em>':`<em class="${Math.abs(v)<.05?'eq':(inv?v<0:v>0)?'up':'dn'}">${pm(v,d)}${s}</em>`;
+ const K=[['Drag at CL 0.5',i?pm(w.cd,1)+' %':'0',c(w.cd,1,' % range '+(i?pm(w.cdr[0],1)+' to '+pm(w.cdr[1],1):''))],['Induced drag',i?pm(w.cdi,1)+' %':'116 cts',c(w.cdi,1,' % from the wake')],['Vortex swirl',i?pm(w.sw,0)+' %':'11.5 m/s',c(w.sw,1,' % peak, 11 m behind',0)],
+  ['Block fuel',i?pm(w.fuel,1)+' %':'0',c(w.fuel,1,' % incl. weight')],['Root bending',i?pm(w.rbm,1)+' %':'0',i?`<em class="${w.rbm>2?'dn':'eq'}">${pm(w.rbm,1)} % per unit lift</em>`:'<em class="eq">reference</em>'],['Added mass',i?'+'+w.mass+' kg':'0',i?'<em class="eq">device + reinforcement</em>':'<em class="eq">reference</em>']];
+ $('wlkp').innerHTML=K.map(k=>`<div><span>${k[0]}</span><strong>${k[1]}</strong>${k[2]}</div>`).join('');
+ wBars();if(WX.show)WX.show(i)}
+/* comparison bars */
+function wBars(){const M=[['Total drag at equal lift','% vs no winglet, lower is better','cd','cdr'],['Induced drag','% from the wake, lower is better','cdi'],['Tip-vortex swirl','% peak, 11 m behind the tip','sw'],['Wing root bending','% per unit lift, the structural price','rbm']];
+ $('wlbars').innerHTML=M.map(m=>{const v=WT.slice(1).map(w=>w[m[2]]),lo=Math.min(0,...v,...(m[3]?WT.slice(1).map(w=>w[m[3]][0]):[])),hi=Math.max(0,...v,...(m[3]?WT.slice(1).map(w=>w[m[3]][1]):[]));
+  const W=260,L=62,X=x=>L+(x-lo)/(hi-lo)*(W-L-44),rh=28;
+  const rows=WT.slice(1).map((w,j)=>{const y=8+j*rh,x0=X(0),x1=X(w[m[2]]),on=j+1==wcur,col=on?'var(--accent)':'color-mix(in srgb,var(--fg) 26%,transparent)';
+   const r=m[3]?`<path d="M${X(w[m[3]][0])} ${y+9}H${X(w[m[3]][1])}M${X(w[m[3]][0])} ${y+5}V${y+13}M${X(w[m[3]][1])} ${y+5}V${y+13}" stroke="var(--ink)" stroke-width="1" opacity=".55"/>`:'';
+   const tx=W;
+   return `<g><title>${w.n}: ${pm(w[m[2]],1)} %</title><text x="0" y="${y+13}" style="fill:${on?'var(--ink)':''}">${['','Fence','Endplate','Blended','Split tip'][j+1]}</text><rect x="${Math.min(x0,x1)}" y="${y+2}" width="${Math.max(1,Math.abs(x1-x0))}" height="14" rx="3" fill="${col}"/>${r}<text x="${tx}" y="${y+13}" text-anchor="end" style="fill:var(--ink)">${pm(w[m[2]],1)}</text></g>`}).join('');
+  return `<div class="glass rv in"><h4>${m[0]}</h4><small>${m[1]}</small><svg viewBox="0 0 ${W} ${8+4*rh}"><path d="M${X(0)} 4V${4+4*rh}" stroke="var(--fg)" opacity=".35"/>${rows}</svg></div>`}).join('');
+ $('wlbud').innerHTML=`<div class="r hd"><span>Tip</span><span>Drag the device adds</span><span>Induced drag it removes</span><span style="text-align:right">Net at CL 0.5</span></div>`+WT.slice(1).map((w,j)=>{const add=w.dp+w.dv-6,rem=116-w.ind,nc=w.cd*3.965;
+  return `<div class="r"${j+1==wcur?' style="font-weight:600"':''}><span>${w.n}</span><div class="tr"><i data-w="${add/30*100}" style="left:0;background:color-mix(in srgb,var(--red) 70%,transparent)"></i><b>+${add} cts</b></div><div class="tr"><i data-w="${rem/30*100}" style="left:0;background:var(--accent)"></i><b>−${rem} cts</b></div><span class="nt ${w.cd<0?'up':'dn'}">${pm(nc,0)} cts</span></div>`}).join('');
+ requestAnimationFrame(()=>{for(const i of $('wlbud').querySelectorAll('i[data-w]'))i.style.width=i.dataset.w+'%'})}
+/* animations */
+const WVA=[1920/1080,1920/584,1920/784];
+const WV=[['b738_orbit','Whole aircraft','Blended winglet: surface pressure, streamlines leaving the wingtips and the tip-vortex cores, around the whole aircraft.'],['b738_tip_compare','No winglet against blended','The same camera sweep around the wingtip with no winglet (left) and the blended winglet (right). The blended tip moves the vortex core out and up.'],['b738_wake','Wake fly-through','Streamwise vorticity in the wake, travelling from the wingtip trailing edge to 55 m downstream, no winglet against blended winglet. The vortex rolls up, weakens and drifts.']];
+$('wlvseg').insertAdjacentHTML('beforeend',WV.map((v,i)=>`<button data-i="${i}" aria-pressed="${!i}">${v[1]}</button>`).join(''));
+let wvi=0,wvon=false;
+function wVid(i){wvi=i;const v=WV[i],el=$('wlv');for(const b of $('wlvseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==i);segThumb('wlvseg','wlvthumb');
+ el.parentElement.style.aspectRatio=WVA[i];el.poster=`media/${v[0]}.jpg`;el.src=`media/${v[0]}.mp4`;$('wlvcap').textContent=v[2];if(wvon&&!reduce)el.play().catch(()=>{})}
+$('wlvseg').onclick=e=>{const b=e.target.closest('button');if(b)wVid(+b.dataset.i)};
+new IntersectionObserver(e=>{wvon=e[0].isIntersecting;const el=$('wlv');if(wvon){if(!el.src)wVid(wvi);else if(!reduce)el.play().catch(()=>{})}else el.pause()},{threshold:.25}).observe($('wlvbox'));
+$('wlvcap').textContent=WV[0][2];$('wlv').poster='media/b738_orbit.jpg';$('wlvbox').style.aspectRatio=WVA[0];
+/* figures */
+const WF=[['b738_tip_geometries','The five wingtips on the same wing'],['b738_compare_tips_cp_vortex','Surface pressure and tip-vortex cores for each tip'],['b738_compare_tipvortex_x36','Tip vortex 11 m behind the wingtip trailing edge, each tip at α 3°'],['b738_baseline_spanload','Spanwise lift with no winglet against an elliptic load: the outer wing carries more'],['b738_baseline_cp_top','Upper-surface pressure with no winglet, α 3°'],['b738_baseline_wake_vorticity','Wake planes 26, 36 and 60 m behind the tip: the vortex rolls up and diffuses']];
+$('wlfig').innerHTML=WF.map(m=>`<figure class="glass v2f rv" tabindex="0"><img src="media/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('');
+for(const f of $('wlfig').children){f.onclick=()=>openV2(f);f.onkeydown=e=>{if(e.key=='Enter')openV2(f)}}
+/* fuel calculator */
+const WN=[[1,'One aircraft'],[100,'100-aircraft airline'],[4000,'World fleet']];
+$('wlfseg').insertAdjacentHTML('beforeend',WT.slice(1).map((w,i)=>`<button data-i="${i+1}" aria-pressed="${i+1==wfi}">${w.n}</button>`).join(''));
+$('wlnseg').insertAdjacentHTML('beforeend',WN.map((n,i)=>`<button data-i="${i}" aria-pressed="${!i}">${n[1]}</button>`).join(''));
+const n2s=n=>Math.round(Math.exp(n/1000*Math.log(4000))),s2n=a=>Math.round(Math.log(a)/Math.log(4000)*1000);
+const big=(x,u)=>{const a=Math.abs(x);return a>=1e9?fmt(a/1e9,2)+' B'+u:a>=1e6?fmt(a/1e6,a>=1e8?0:1)+' M'+u:a>=1e4?fmt(a/1e3,0)+' k'+u:fmt(a,0)+u};
+const tons=x=>{const a=Math.abs(x);return a>=1e6?fmt(a/1e6,a>=1e7?0:1)+' Mt':a>=1e4?fmt(a/1e3,0)+' kt':fmt(a,0)+' t'};
+const money=x=>{const a=Math.abs(x);return (x<0?'−':'')+'$'+(a>=1e9?fmt(a/1e9,2)+'B':a>=1e6?fmt(a/1e6,a>=1e8?0:1)+'M':a>=1e4?fmt(a/1e3,0)+'k':fmt(a,0))};
+function wFuel(){const w=WT[wfi],t=-w.fuel*75*wfleet,usd=t*1000*wprice,co2=t*3.16,fl=-w.fuel*50;
+ for(const b of $('wlfseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==wfi);segThumb('wlfseg','wlfthumb');
+ const ni=WN.findIndex(n=>n[0]==wfleet);for(const b of $('wlnseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.i==ni);segThumb('wlnseg','wlnthumb');
+ $('wln').value=s2n(wfleet);rng($('wln'));rng($('wlp'));$('wlnv').textContent=fmt(wfleet,0);$('wlpv').textContent='$'+fmt(wprice,2)+'/kg';
+ const sv=t>=0,lab=sv?'saved':'extra',cl=sv?'':' class="dn"';
+ $('wlbig').innerHTML=`<div><span>Fuel per flight</span><strong${cl}>${sv?'−':'+'}${fmt(Math.abs(fl),0)} kg</strong><small>${pm(w.fuel,1)} % block fuel</small></div><div><span>Fuel ${lab} per year</span><strong${cl}>${tons(t)}</strong><small>${fmt(wfleet,0)} aircraft × 1,500 flights</small></div><div><span>Money ${lab} per year</span><strong${cl}>${money(Math.abs(usd))}</strong><small>at $${fmt(wprice,2)} per kg</small></div><div><span>CO₂ ${sv?'avoided':'added'} per year</span><strong${cl}>${tons(co2)}</strong><small>3.16 kg CO₂ per kg fuel</small></div>`;
+ const r0=-w.fr[1]*75*wfleet*1000*wprice,r1=-w.fr[0]*75*wfleet*1000*wprice;
+ $('wlrng').textContent=`CFD range for the ${w.n.toLowerCase()}: ${pm(w.fr[0],1)} to ${pm(w.fr[1],1)} % block fuel, so ${money(r0)} to ${money(r1)} a year for this fleet.`+(wfi==3?` At the 3–5 % airlines measured with real blended winglets, the same fleet would save ${money(3*75*wfleet*1000*wprice)} to ${money(5*75*wfleet*1000*wprice)} and ${tons(3*75*3.16*wfleet)} to ${tons(5*75*3.16*wfleet)} of CO₂ a year.`:'');
+ const mx=Math.max(...WT.slice(1).map(x=>Math.abs(x.fuel)));
+ $('wlfb').innerHTML=WT.slice(1).map((x,j)=>{const u=-x.fuel*75*wfleet*1000*wprice,wd=Math.abs(x.fuel)/mx*50;return `<div class="r${j+1==wfi?' on':''}" data-i="${j+1}"><span>${x.n}</span><div class="tr"><i style="${u>=0?'left:50%':'left:'+(50-wd)+'%'};width:${wd}%;background:${u>=0?'var(--accent)':'color-mix(in srgb,var(--red) 70%,transparent)'};opacity:${j+1==wfi?1:.45}"></i></div><span class="v">${u>=0?'+':'−'}${money(Math.abs(u))}</span></div>`}).join('')}
+$('wlfb').onclick=e=>{const r=e.target.closest('.r');if(r){wfi=+r.dataset.i;wFuel()}};
+$('wlfseg').onclick=e=>{const b=e.target.closest('button');if(b){wfi=+b.dataset.i;wFuel()}};
+$('wlnseg').onclick=e=>{const b=e.target.closest('button');if(b){wfleet=WN[+b.dataset.i][0];wFuel()}};
+$('wln').oninput=()=>{wfleet=Math.max(1,n2s(+$('wln').value));wFuel()};
+$('wlp').oninput=()=>{wprice=+$('wlp').value/100;wFuel()};
+wFuel();
+/* 3D tip viewer, CFD surface pressure */
+const B7={};
+function loadB7(T,name){return (B7[name]||(B7[name]=fetch(`media/b738_${name}.bin`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))).then(buf=>{
+ const h=new Uint32Array(buf,0,4),nv=h[0],nt=h[1],f=new Float32Array(buf,16,6),q=new Uint16Array(buf,40,nv*3),c=new Uint8Array(buf,40+nv*6,nv*3);let o=40+nv*9;if(o%2)o++;
+ const ix=h[2]?new Uint32Array(buf.slice(o,o+nt*12)):new Uint16Array(buf,o,nt*3);
+ const P=new Float32Array(nv*3),C=new Float32Array(nv*3);for(let k=0;k<nv*3;k++){const a=k%3;P[k]=f[a]+q[k]/65535*(f[a+3]-f[a]);C[k]=Math.pow(c[k]/255,2.2)}
+ const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(P,3));G.setAttribute('color',new T.BufferAttribute(C,3));G.setIndex(new T.BufferAttribute(new Uint32Array(ix),1));G.computeVertexNormals();G.computeBoundingBox();return G})}
+function b7Mesh(T,G,mat){const g=new T.Group(),a=new T.Mesh(G,mat),b=new T.Mesh(G,mat);b.scale.y=-1;g.add(a,b);return g}
+const B7M=T=>B7M.m||(B7M.m=new T.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:0,side:T.DoubleSide,envMapIntensity:.6}));
+/* plane frame: x aft, y span, z up (m). Three: y up. */
+function b7Frame(T){const f=new T.Group();f.rotation.x=-Math.PI/2;f.scale.setScalar(.1);return f}
+const WX={};
+function wInit(){if(WX.ok)return;WX.ok=1;needThree(err=>{if(err){$('wlhint').textContent='3D view could not load.';return}try{wCar()}catch(e){console.error(e)}})}
+function wCar(){const T=window.THREE,cv=$('wlcar'),st=$('wlstage');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+ const sc=new T.Scene();sc.environment=studioEnv(R,T);const key=new T.DirectionalLight(0xffffff,.9);key.position.set(-3,6,4);sc.add(key);sc.add(new T.HemisphereLight(0xffffff,0x9aa5ad,.45));
+ const cam=new T.PerspectiveCamera(26,1,.02,200),fr=b7Frame(T);const wrap=new T.Group();wrap.add(fr);sc.add(wrap);
+ const mat=B7M(T);let tipG=null,vis=true,drag=null,mode=0,yaw=-.55,pitch=.5,uy=yaw,up=pitch,k=1,last=performance.now(),ok=false;
+ const tgt=new T.Vector3(),ctgt=new T.Vector3(),dist={v:2},cd={v:2};
+ let snap=1;const aim=()=>{if(!tipG)return;const bb=tipG.userData.bb;if(mode){tgt.set(0,.2,0);dist.v=9.5}else{const c=bb.getCenter(new T.Vector3());/* frame -> world */tgt.set((c.x-19.6)*.1,(bb.max.z*.45)*.1,-(bb.min.y+1.6)*.1);dist.v=1.25}if(snap){ctgt.copy(tgt);cd.v=dist.v;snap=0}};
+ loadB7(T,'body').then(G=>{const g=b7Mesh(T,G,mat);fr.add(g);fr.position.set(-1.96,-.02,0);ok=true;
+  WX.show=i=>{const id=WT[i].id;$('wlhint').textContent='Loading 3D model…';$('wlhint').style.opacity=1;loadB7(T,'tip_'+id).then(G=>{if(WT[wcur].id!=id)return;if(tipG)fr.remove(tipG);tipG=b7Mesh(T,G,mat);tipG.userData.bb=G.boundingBox.clone();fr.add(tipG);k=0;aim();$('wlhint').textContent='Drag to orbit';setTimeout(()=>$('wlhint').style.opacity=.6,600)}).catch(()=>{$('wlhint').textContent='3D model unavailable.'})};
+  WX.show(wcur)}).catch(()=>{$('wlhint').textContent='3D model unavailable.'});
+ $('wlcam').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.v;up=mode?.32:.5;for(const x of $('wlcam').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);segThumb('wlcam','wlcthumb');aim()};
+ const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(st);size();
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(st);
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:uy,b:up};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;uy=drag.a+(e.clientX-drag.x)*.008;up=Math.max(-.6,Math.min(1.3,drag.b+(e.clientY-drag.y)*.005))});
+ const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ (function f(t){requestAnimationFrame(f);const dt=Math.min(.05,(t-last)/1000);last=t;if(!vis||!ok||!tipG||route!='winglet')return;
+  if(!drag&&!reduce)uy+=dt*.08;const e=1-Math.exp(-dt*7);yaw+=(uy-yaw)*e;pitch+=(up-pitch)*e;ctgt.lerp(tgt,e);cd.v+=(dist.v-cd.v)*e;
+  const D=cd.v*(st.clientWidth/st.clientHeight<1.2?1.25:1);cam.position.set(ctgt.x+Math.sin(yaw)*Math.cos(pitch)*D,ctgt.y+Math.sin(pitch)*D,ctgt.z+Math.cos(yaw)*Math.cos(pitch)*D);cam.lookAt(ctgt);R.render(sc,cam)})(performance.now());
+}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)wInit()},{rootMargin:'300px'}).observe($('wlstage'));
+wPick(3);
+
 
 
 /* =========== ABOUT: content (edit here) =========== */
